@@ -1,0 +1,540 @@
+{% extends "base.html" %}
+
+{% block title %}Тарифы — MobilePick{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+      --primary: #5EB7E4;
+      --primary-dark: #3A9ED4;
+      --text-dark: #1E2937;
+      --text-light: #475569;
+      --success: #4ADE80;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.75);
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+
+    h1 { text-align: center; margin-bottom: 2rem; font-size: 2.4rem; }
+
+    /* ==================== ФИЛЬТРЫ ==================== */
+    .filters-panel {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 2.4rem 2rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255,255,255,0.7);
+      margin-bottom: 2.5rem;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .filter-card { margin-bottom: 1.8rem; }
+
+    .filter-card label {
+      display: block;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 1.08rem;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 1.1rem 1.5rem;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      border: none;
+      border-radius: 9999px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(94, 183, 228, 0.25), inset 0 2px 8px rgba(255,255,255,0.7);
+      transition: all 0.3s ease;
+      appearance: none;
+    }
+
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 4px rgba(94, 183, 228, 0.35), 0 12px 35px rgba(94, 183, 228, 0.3);
+      transform: translateY(-3px);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%231E2937' viewBox='0 0 16 16'%3E%3Cpath d='M8 11.5L3 6.5h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.6rem center;
+      background-size: 18px;
+    }
+
+    .price-input-wrapper { position: relative; }
+    .price-input-wrapper .currency {
+      position: absolute; left: 1.6rem; top: 50%; transform: translateY(-50%);
+      color: var(--text-light); font-size: 1.15rem; font-weight: 600; pointer-events: none; z-index: 2;
+    }
+    .price-input-wrapper input[type="number"] { padding-left: 3.2rem; }
+
+    .show-results-btn, #sendToEmailBtn {
+      width: 100%;
+      padding: 1.25rem;
+      font-size: 1.16rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1.2rem;
+    }
+
+    .show-results-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    #sendToEmailBtn {
+      background: var(--success);
+      color: white;
+    }
+
+    /* ==================== КАРТОЧКИ ТАРИФОВ ==================== */
+    .tariff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .tariff-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      cursor: pointer;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tariff-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    }
+
+    .tariff-card.selected {
+      border: 3px solid var(--success);
+      box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.3);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 1rem 1.2rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .card-header .operator {
+      font-size: 1.05rem;
+      font-weight: 600;
+      opacity: 0.95;
+      margin-bottom: 2px;
+    }
+
+    .card-header .tariff-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .card-body {
+      padding: 1.8rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--success);
+      text-align: center;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .features {
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .features li {
+      margin: 0.9rem 0;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .checkbox {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 26px;
+      height: 26px;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      color: transparent;
+    }
+
+    .tariff-card.selected .checkbox {
+      border-color: var(--success);
+      background: var(--success);
+      color: white;
+    }
+
+    .btn {
+      display: block;
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 1.1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: auto;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.65);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<header>
+    <div class="nav">
+        <a href="{{ url_for('index') }}" class="logo-link">
+            <div class="logo">MobilePick</div>
+        </a>
+        <a href="{{ url_for('collections') }}" class="collections-btn">
+            <i class="fas fa-star"></i>
+            Подборки тарифов
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Тарифы в <span id="selectedCity" style="color:var(--primary)">вашем городе</span></h1>
+
+    <div class="filters-panel">
+      <h2 style="text-align: center; margin-bottom: 2.2rem; color: var(--text-dark);">Настройка параметров</h2>
+      
+      <div class="filters-grid">
+        <div class="filter-card">
+          <label>Оператор</label>
+          <select id="operatorFilter">
+            <option value="">Все операторы</option>
+            <option value="МТС">МТС</option>
+            <option value="Билайн">Билайн</option>
+            <option value="МегаФон">МегаФон</option>
+            <option value="Tele2">Tele2</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label>Максимальная цена (руб/мес)</label>
+          <div class="price-input-wrapper">
+            <span class="currency">₽</span>
+            <input type="number" id="maxPriceInput" value="1200" min="200" max="3000">
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <label>Интернет</label>
+          <select id="internetFilter">
+            <option value="">Любой объём</option>
+            <option value="Безлимит">Безлимит</option>
+            <option value="50">50 ГБ и больше</option>
+            <option value="30">30 ГБ и больше</option>
+            <option value="20">20 ГБ и больше</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label>Минуты разговора</label>
+          <select id="minutesFilter">
+            <option value="">Любое количество</option>
+            <option value="1000">1000+ минут</option>
+            <option value="800">800+ минут</option>
+            <option value="500">500+ минут</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="showResultsBtn" class="show-results-btn">
+        <i class="fas fa-search"></i> Показать подходящие тарифы
+      </button>
+
+      <button id="sendToEmailBtn">
+        <i class="fas fa-envelope"></i> Отправить выбранные тарифы себе на почту
+      </button>
+    </div>
+
+    <div class="tariff-grid" id="tariffGrid"></div>
+  </div>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="emailModal">
+    <div class="modal-content">
+      <h2 style="font-size: 1.75rem; margin-bottom: 12px;">Отправить тарифы себе на почту</h2>
+      <p style="font-size: 1.15rem; color: #475569; margin-bottom: 20px;">
+        Введите вашу почту, и мы пришлём выбранные тарифы со ссылками
+      </p>
+      
+      <form id="emailForm">
+        <input type="email" id="userEmail" placeholder="Ваша почта" required
+               style="width:100%; padding:18px; margin:15px 0; border-radius:12px; border:1px solid #ddd; font-size:1.25rem;">
+        
+        <div style="display:flex; gap:12px; margin-top:20px;">
+          <button type="button" onclick="closeModal()" 
+                  style="flex:1; padding:16px; background:#ddd; border:none; border-radius:12px; font-size:1.1rem; font-weight:600;">
+            Отмена
+          </button>
+          <button type="submit" 
+                  style="flex:1; padding:16px; background:var(--primary); color:white; border:none; border-radius:12px; font-size:1.1rem; font-weight:600;">
+            Отправить
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mpqbjeyr";
+
+let allTariffs = [];
+let selectedTariffs = [];
+
+const selectedCity = new URLSearchParams(window.location.search).get('city') || "Новосибирск";
+document.getElementById("selectedCity").textContent = selectedCity;
+
+// Загрузка тарифов
+fetch("{{ url_for('static', filename='tariffs.json') }}")
+  .then(r => r.json())
+  .then(data => {
+    allTariffs = data;
+    applyFilters();
+  });
+
+// ==================== ФИЛЬТРАЦИЯ ====================
+function applyFilters() {
+  const operator = document.getElementById("operatorFilter").value;
+  const maxPrice = parseFloat(document.getElementById("maxPriceInput").value) || 999999;
+  const internetFilter = document.getElementById("internetFilter").value;
+  const minutesFilter = document.getElementById("minutesFilter").value;
+
+  let filtered = allTariffs.filter(t => {
+    const tariffCity = (t.city || "Новосибирск").toLowerCase();
+    if (tariffCity !== selectedCity.toLowerCase()) return false;
+
+    if (operator && t.operator !== operator) return false;
+
+    const priceNum = parseFloat(t.price);
+    if (!isNaN(priceNum) && priceNum > maxPrice) return false;
+
+    if (internetFilter) {
+      const internetStr = (t.internet || "").toString().toLowerCase();
+      if (internetFilter === "Безлимит") {
+        if (!internetStr.includes("безлимит")) return false;
+      } else {
+        const gbMatch = internetStr.match(/(\d+)\s*гб/i);
+        const gb = gbMatch ? parseInt(gbMatch[1]) : 0;
+        if (gb < parseInt(internetFilter)) return false;
+      }
+    }
+
+    if (minutesFilter) {
+      const minStr = (t.minutes || "").toString();
+      const minMatch = minStr.match(/(\d+)/);
+      const mins = minMatch ? parseInt(minMatch[1]) : 0;
+      if (mins < parseInt(minutesFilter)) return false;
+    }
+
+    return true;
+  });
+
+  renderTariffs(filtered);
+}
+
+// ==================== РЕНДЕР КАРТОЧЕК ====================
+function renderTariffs(tariffs) {
+  const grid = document.getElementById("tariffGrid");
+  grid.innerHTML = "";
+
+  if (tariffs.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 420px; width: 100%;">
+        <div style="text-align: center; max-width: 420px; padding: 40px 30px; background: white; border-radius: 24px; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);">
+          <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.85;">🔍</div>
+          <h3 style="margin: 0 0 14px 0; font-size: 1.55rem; color: #1e2937; font-weight: 700;">
+            По выбранным фильтрам ничего не найдено
+          </h3>
+          <p style="color: #64748b; font-size: 1.1rem; line-height: 1.5; margin: 0;">
+            Попробуй изменить параметры фильтра.<br>
+            Например, увеличь максимальную цену или убери часть ограничений.
+          </p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  tariffs.forEach(t => {
+    // Уникальный идентификатор на основе operator + name
+    const uniqueId = `${t.operator || 'unknown'}_${t.name || 'unknown'}`;
+
+    const html = `
+      <div class="tariff-card" data-unique-id="${uniqueId}">
+        <div class="checkbox"><i class="fas fa-check"></i></div>
+        
+        <div class="card-header">
+          <div class="operator">${t.operator || 'Оператор'}</div>
+          <div class="tariff-name">${t.name || ''}</div>
+        </div>
+        
+        <div class="card-body">
+          <div class="price">${t.price} ₽</div>
+          
+          <ul class="features">
+            <li><i class="fas fa-cloud"></i> Интернет: ${t.internet || '—'}</li>
+            <li><i class="fas fa-phone"></i> Минуты: ${t.minutes || '—'}</li>
+            <li><i class="fas fa-comment-dots"></i> SMS: ${t.sms || 'не указано'}</li>
+          </ul>
+          
+          <a href="${t.source_url || '#'}" target="_blank" class="btn">
+            Узнать подробнее →
+          </a>
+        </div>
+      </div>
+    `;
+    
+    grid.insertAdjacentHTML("beforeend", html);
+  });
+
+  // Обработчики клика
+  document.querySelectorAll('.tariff-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      toggleSelection(card);
+    });
+  });
+}
+
+// ==================== ВЫБОР ТАРИФОВ (ИСПРАВЛЕНО) ====================
+function toggleSelection(card) {
+  card.classList.toggle('selected');
+  const uniqueId = card.dataset.uniqueId;
+
+  const tariff = allTariffs.find(t => 
+    `${t.operator || 'unknown'}_${t.name || 'unknown'}` === uniqueId
+  );
+
+  if (card.classList.contains('selected')) {
+    if (tariff && !selectedTariffs.some(st => 
+      `${st.operator || 'unknown'}_${st.name || 'unknown'}` === uniqueId
+    )) {
+      selectedTariffs.push(tariff);
+    }
+  } else {
+    selectedTariffs = selectedTariffs.filter(st => 
+      `${st.operator || 'unknown'}_${st.name || 'unknown'}` !== uniqueId
+    );
+  }
+}
+
+// Кнопка "Показать подходящие тарифы"
+document.getElementById("showResultsBtn").addEventListener("click", () => {
+  applyFilters();
+});
+
+// Отправка на почту
+document.getElementById("sendToEmailBtn").addEventListener("click", () => {
+  if (selectedTariffs.length === 0) {
+    alert("Сначала выберите хотя бы один тариф");
+    return;
+  }
+  document.getElementById("emailModal").style.display = "flex";
+});
+
+function closeModal() {
+  document.getElementById("emailModal").style.display = "none";
+}
+
+document.getElementById("emailForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const email = document.getElementById("userEmail").value.trim();
+  if (!email) return alert("Введите вашу почту");
+
+  let message = "Здравствуйте!\n\nВы выбрали следующие тарифы:\n\n";
+  selectedTariffs.forEach(t => {
+    message += `${t.operator} — ${t.name}\n`;
+    message += `Цена: ${t.price} ₽\n`;
+    message += `Интернет: ${t.internet}\n`;
+    message += `Минуты: ${t.minutes}\n`;
+    message += `SMS: ${t.sms || '—'}\n`;
+    message += `Ссылка: ${t.source_url || '—'}\n\n`;
+    message += "────────────────────\n\n";
+  });
+
+  fetch("/send-email", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, message })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      alert(`✅ Тарифы успешно отправлены на ${email}`);
+      closeModal();
+      selectedTariffs = [];
+      document.querySelectorAll('.tariff-card').forEach(c => c.classList.remove('selected'));
+    } else {
+      alert("Ошибка отправки: " + (data.error || ""));
+    }
+  })
+  .catch(() => alert("Ошибка соединения с сервером."));
+});
+</script>
+{% endblock %}

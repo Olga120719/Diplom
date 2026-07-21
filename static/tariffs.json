@@ -1,0 +1,225 @@
+[
+  {
+    "operator": "МТС",
+    "name": "RED",
+    "price": 490,
+    "minutes": 800,
+    "sms": 800,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "-30% с картой МТС Деньги (база 700 ₽). КИОН + КИОН Музыка, Защитник, Секретарь",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/tarifi/vse-tarifi/red"
+  },
+  {
+    "operator": "МТС",
+    "name": "РИИЛ",
+    "price": 455,
+    "minutes": 300,
+    "sms": null,
+    "internet": "безлимит (100 ГБ для раздачи)",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Голосовой помощник VoiceTech + скидки от партнёров",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/tarifi/vse-tarifi/riil"
+  },
+  {
+    "operator": "МТС",
+    "name": "МТС Супер",
+    "price": 525,
+    "minutes": 1200,
+    "sms": 1000,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "-30% с картой МТС Деньги (база 750 ₽). КИОН + КИОН Музыка",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/tarifi/vse-tarifi/mts-super"
+  },
+  {
+    "operator": "МТС",
+    "name": "МТС Проще",
+    "price": 150,
+    "minutes": 100,
+    "sms": null,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Оплата еженедельно. Подходит для тестового номера",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/tarifi/vse-tarifi/proshche"
+  },
+  {
+    "operator": "МТС",
+    "name": "МТС Junior",
+    "price": 560,
+    "minutes": 450,
+    "sms": 1000,
+    "internet": "до 40 ГБ + безлимит соцсети",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Скидка 20% для детей в семейной группе",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/uslugi/mobilnaya-svyaz/mts-junior"
+  },
+
+  {
+    "operator": "МегаФон",
+    "name": "Включайся! Общайся",
+    "price": 450,
+    "minutes": 600,
+    "sms": 600,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Безлимит на мессенджеры и социальные сети",
+    "source_url": "https://nsk.megafon.ru/tariffs/vse-tarify/"
+  },
+  {
+    "operator": "МегаФон",
+    "name": "Включайся! Смотри",
+    "price": 650,
+    "minutes": 1200,
+    "sms": 1200,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Безлимитный интернет + подписка на Кинопоиск и IVI",
+    "source_url": "https://nsk.megafon.ru/tariffs/vse-tarify/"
+  },
+  {
+    "operator": "МегаФон",
+    "name": "Интернет без переплат",
+    "price": 400,
+    "minutes": 300,
+    "sms": 300,
+    "internet": "30 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Выгодный тариф для интернета",
+    "source_url": "https://nsk.megafon.ru/tariffs/vse-tarify/"
+  },
+  {
+    "operator": "МегаФон",
+    "name": "Включайся! Премиум",
+    "price": 1200,
+    "minutes": 3000,
+    "sms": 3000,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Премиум-тариф с максимальным пакетом минут и SMS",
+    "source_url": "https://nsk.megafon.ru/tariffs/vse-tarify/"
+  },
+  {
+    "operator": "МегаФон",
+    "name": "Твой тариф",
+    "price": 350,
+    "minutes": 200,
+    "sms": 200,
+    "internet": "15 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Гибкий тариф с возможностью настройки",
+    "source_url": "https://nsk.megafon.ru/tariffs/vse-tarify/"
+  },
+
+  {
+    "operator": "Билайн",
+    "name": "Близкие люди",
+    "price": 500,
+    "minutes": 1000,
+    "sms": 1000,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Безлимитные звонки внутри семьи + скидки",
+    "source_url": "https://nsk.beeline.ru/customers/products/mobile/tariffs/"
+  },
+  {
+    "operator": "Билайн",
+    "name": "Супер Онлайн",
+    "price": 550,
+    "minutes": 800,
+    "sms": 500,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Безлимитный интернет + социальные сети",
+    "source_url": "https://nsk.beeline.ru/customers/products/mobile/tariffs/"
+  },
+  {
+    "operator": "Билайн",
+    "name": "Всё включено",
+    "price": 700,
+    "minutes": 1500,
+    "sms": 1500,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Максимальный пакет услуг",
+    "source_url": "https://nsk.beeline.ru/customers/products/mobile/tariffs/"
+  },
+  {
+    "operator": "Билайн",
+    "name": "Мой Билайн",
+    "price": 400,
+    "minutes": 500,
+    "sms": 300,
+    "internet": "25 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Гибкий тариф с настройкой пакетов",
+    "source_url": "https://nsk.beeline.ru/customers/products/mobile/tariffs/"
+  },
+  {
+    "operator": "Билайн",
+    "name": "Билайн для детей",
+    "price": 300,
+    "minutes": 300,
+    "sms": 300,
+    "internet": "15 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Специальный тариф для детей с родительским контролем",
+    "source_url": "https://nsk.beeline.ru/customers/products/mobile/tariffs/"
+  },
+
+  {
+    "operator": "Tele2",
+    "name": "Мой тариф",
+    "price": 420,
+    "minutes": 500,
+    "sms": 500,
+    "internet": "20 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Гибкий тариф с возможностью менять пакеты",
+    "source_url": "https://nsk.tele2.ru/tariffs"
+  },
+  {
+    "operator": "Tele2",
+    "name": "Бесконечный",
+    "price": 600,
+    "minutes": 2000,
+    "sms": 2000,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Много минут и безлимитный интернет",
+    "source_url": "https://nsk.tele2.ru/tariffs"
+  },
+  {
+    "operator": "Tele2",
+    "name": "Везде онлайн",
+    "price": 380,
+    "minutes": 400,
+    "sms": 400,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Безлимитный интернет по всей России",
+    "source_url": "https://nsk.tele2.ru/tariffs"
+  },
+  {
+    "operator": "Tele2",
+    "name": "Премиум",
+    "price": 900,
+    "minutes": 3000,
+    "sms": 3000,
+    "internet": "безлимит",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Максимальный пакет с премиум-поддержкой",
+    "source_url": "https://nsk.tele2.ru/tariffs"
+  },
+  {
+    "operator": "Tele2",
+    "name": "Классический",
+    "price": 320,
+    "minutes": 300,
+    "sms": 300,
+    "internet": "15 ГБ",
+    "parsed_at": "2026-06-18T12:03:40.912424",
+    "note": "Простой и понятный тариф",
+    "source_url": "https://nsk.tele2.ru/tariffs"
+  }
+]

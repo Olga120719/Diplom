@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Подборки тарифов — MobilePick{% endblock %}
+
+{% block extra_head %}
+<style>
+    .collections-page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .back-btn {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--primary-dark);
+      transform: translateX(-4px);
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 3rem;
+      color: var(--text-dark);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .collection-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(94, 183, 228, 0.2);
+    }
+
+    .card-icon {
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary), #5ecbe4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      color: white;
+    }
+
+    .card-content {
+      padding: 1.8rem;
+    }
+
+    .card-title {
+      font-size: 1.55rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .card-desc {
+      color: var(--text-light);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<header>
+  <div class="nav">
+    <a href="{{ url_for('index') }}" class="logo-link">
+      <div class="logo">MobilePick</div>
+    </a>
+    <a href="{{ url_for('collections') }}" class="collections-btn">
+      <i class="fas fa-star"></i>
+      Подборки тарифов
+    </a>
+  </div>
+</header>
+
+<div class="collections-page">
+  <a href="{{ url_for('index') }}" class="back-btn">
+    <i class="fas fa-arrow-left"></i> На главную
+  </a>
+
+  <h1 class="page-title">Подборки тарифов</h1>
+
+  <div class="collections-grid">
+    <!-- Для студентов -->
+    <div class="collection-card">
+      <div class="card-icon">🎓</div>
+      <div class="card-content">
+        <h2 class="card-title">Для студентов</h2>
+        <p class="card-desc">Недорогие тарифы с большим интернетом, безлимитом на соцсети и мессенджеры.</p>
+        <a href="{{ url_for('students') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+
+    <!-- Для геймеров -->
+    <div class="collection-card">
+      <div class="card-icon">🎮</div>
+      <div class="card-content">
+        <h2 class="card-title">Для геймеров</h2>
+        <p class="card-desc">Тарифы с максимальным интернетом, низким пингом и безлимитным трафиком.</p>
+        <a href="{{ url_for('gamers') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+
+    <!-- Максимальный интернет -->
+    <div class="collection-card">
+      <div class="card-icon">🌐</div>
+      <div class="card-content">
+        <h2 class="card-title">Максимальный интернет</h2>
+        <p class="card-desc">Тарифы с огромным пакетом ГБ или полностью безлимитным интернетом.</p>
+        <a href="{{ url_for('max_internet') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+
+    <!-- Для семьи -->
+    <div class="collection-card">
+      <div class="card-icon">👨‍👩‍👧‍👦</div>
+      <div class="card-content">
+        <h2 class="card-title">Для семьи</h2>
+        <p class="card-desc">Семейные пакеты на несколько номеров с общим интернетом и минутами.</p>
+        <a href="{{ url_for('family') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+
+    <!-- Безлимитные звонки -->
+    <div class="collection-card">
+      <div class="card-icon">☎️</div>
+      <div class="card-content">
+        <h2 class="card-title">Безлимитные звонки по России</h2>
+        <p class="card-desc">Неограниченные минуты на все номера России.</p>
+        <a href="{{ url_for('unlimited_calls') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+
+    <!-- Для пенсионеров -->
+    <div class="collection-card">
+      <div class="card-icon">👴</div>
+      <div class="card-content">
+        <h2 class="card-title">Для пенсионеров</h2>
+        <p class="card-desc">Простые и выгодные тарифы с большим количеством минут и удобным приложением.</p>
+        <a href="{{ url_for('pensioners') }}" class="card-link">Посмотреть тарифы →</a>
+      </div>
+    </div>
+</div>
+{% endblock %}

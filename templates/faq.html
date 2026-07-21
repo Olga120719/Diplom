@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Часто задаваемые вопросы — MobilePick{% endblock %}
+
+{% block extra_head %}
+<style>
+    .container { 
+      max-width: 900px; 
+      margin: 2rem auto; 
+      padding: 0 1.5rem; 
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #1E2937;
+      font-size: 2.4rem;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 1rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item.active {
+      box-shadow: 0 8px 25px rgba(94, 183, 228, 0.25);
+    }
+
+    .faq-question {
+      padding: 1.4rem 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      font-size: 1.1rem;
+    }
+
+    .faq-question:hover {
+      background: #f0f9ff;
+    }
+
+    .faq-answer {
+      padding: 0 1.8rem 1.8rem;
+      display: none;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-question i {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .back-btn {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--primary-dark);
+      transform: translateX(-4px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<header>
+  <div class="nav">
+    <a href="{{ url_for('index') }}" class="logo-link">
+      <div class="logo">MobilePick</div>
+    </a>
+    <a href="{{ url_for('collections') }}" class="collections-btn">
+      <i class="fas fa-star"></i>
+      Подборки тарифов
+    </a>
+  </div>
+</header>
+
+<div class="container">
+  <a href="{{ url_for('index') }}" class="back-btn">
+    <i class="fas fa-arrow-left"></i> На главную
+  </a>
+
+  <h1>Часто задаваемые вопросы</h1>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Как быстро подключается тариф?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Обычно подключение занимает от 5 до 30 минут. После оплаты вы получаете все данные для входа в личный кабинет оператора.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Можно ли сменить тариф позже?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Да, вы можете сменить тариф в любой момент через личный кабинет оператора или с нашей помощью.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Что делать, если не работает интернет?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Напишите нам в онлайн-помощь или позвоните по номеру, указанному после подключения. Мы поможем решить проблему максимально быстро.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Как выбрать самый выгодный тариф?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Используйте фильтры на странице тарифов: укажите оператора, нужный объём интернета, минут и максимальную цену. Также можно посмотреть готовые подборки.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Можно ли отправить выбранные тарифы на почту?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Да. Выберите нужные тарифы, нажмите кнопку «Отправить выбранные тарифы себе на почту», введите свою почту — и мы пришлём вам красивую подборку с ссылками.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Работает ли сайт в других городах?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Да. В шапке сайта можно выбрать любой город. Тарифы и цены отображаются именно для выбранного региона.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Что делать, если я не нашёл подходящий тариф?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Напишите нам в онлайн-помощь — наши специалисты подберут тариф индивидуально под ваши задачи.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      Безопасно ли пользоваться MobilePick?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Да. Мы только помогаем сравнивать и подбирать тарифы. Подключение происходит напрямую у оператора. Мы не храним ваши платёжные данные.
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function toggleFAQ(element) {
+    const item = element.parentElement;
+    item.classList.toggle('active');
+  }
+</script>
+{% endblock %}

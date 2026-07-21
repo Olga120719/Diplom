@@ -1,0 +1,280 @@
+/* ====================== Переменные ====================== */
+:root {
+  --primary: #5eb7e4;
+  --primary-dark: #3a9ed4;     /* Добавлено */
+  --text-dark: #222222;
+  --text-light: #666666;
+  --bg-light: #f8f9fa;
+}
+
+/* ====================== Общие стили ====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+}
+
+/* ====================== Header & Navigation ====================== */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ====================== КЛИКАБЕЛЬНЫЙ ЛОГОТИП ====================== */
+.logo-link {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: inline-block;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary) !important;
+  text-decoration: none;
+}
+
+.logo-link:hover .logo {
+  color: var(--primary-dark) !important;
+  transform: scale(1.05);
+}
+
+/* Кнопка "Подборки тарифов" */
+.collections-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: white;
+  color: var(--text-dark);
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.collections-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(94, 183, 228, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.collections-btn i {
+  color: var(--primary);
+}
+
+/* ====================== Стили для страницы подборок ====================== */
+.collections-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.4rem;
+  color: var(--text-dark);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.collection-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(94, 183, 228, 0.15);
+}
+
+.card-icon {
+  height: 180px;
+  background: linear-gradient(135deg, var(--primary), #5ecbe4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  color: white;
+}
+
+.card-content {
+  padding: 1.8rem;
+}
+
+.card-title {
+  font-size: 1.55rem;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.card-desc {
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ====================== Кнопка "На главную" ====================== */
+.back-btn {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  color: var(--primary-dark);
+  transform: translateX(-4px);
+}
+
+/* ====================== АДАПТИВНОСТЬ ====================== */
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+    .nav {
+        padding: 0 1rem;
+    }
+
+    .tariff-grid {
+        grid-template-columns: 1fr;           /* карточки в 1 столбец */
+        gap: 1.5rem;
+    }
+
+    .filters-grid {
+        grid-template-columns: 1fr;           /* фильтры в 1 столбец */
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .chat-container {
+        height: 85vh;                         /* чат почти на весь экран */
+    }
+}
+
+/* Планшеты (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .tariff-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+/* ====================== МОБИЛЬНАЯ ВЕРСИЯ ШАПКИ ====================== */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 0;                    /* увеличена высота шапки */
+    }
+
+    .nav {
+        padding: 0 1rem;
+        min-height: 60px;                   /* минимальная высота шапки */
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.75rem;                 /* чуть уменьшили логотип */
+    }
+
+    .collections-btn {
+        padding: 0.55rem 1rem;
+        font-size: 0.96rem;
+        gap: 6px;
+        border-radius: 50px;
+        white-space: nowrap;                /* текст не переносится */
+    }
+
+    .collections-btn i {
+        font-size: 1.15rem;
+    }
+}
+
+/* ====================== WELCOME PAGE — МОБИЛЬНАЯ ВЕРСИЯ ====================== */
+@media (max-width: 768px) {
+    .welcome-card {
+        max-width: 92vw !important;
+        margin: 12px auto !important;
+        padding: 2rem 1.6rem !important;
+        border-radius: 28px;
+    }
+
+    .welcome-card h1 {
+        font-size: 2.2rem !important;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+    }
+
+    .welcome-card p {
+        font-size: 1.08rem !important;
+        line-height: 1.45;
+    }
+
+    .btn-start {
+        padding: 18px 32px !important;
+        font-size: 1.22rem !important;
+        width: 100%;
+        max-width: 320px;
+        margin: 2rem auto 0 !important;
+        display: block;
+    }
+
+    /* Плавающие иконки на мобильных делаем чуть меньше */
+    .icon {
+        font-size: 2.8rem !important;
+    }
+}

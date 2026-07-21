@@ -1,0 +1,26 @@
+[
+  {
+    "id": 137,
+    "operator": "МТС",
+    "name": "Подключить",
+    "price": "420 ₽/мес",
+    "internet": "Безлимит",
+    "minutes": "200 мин",
+    "sms": "100 смс",
+    "collected_at": "2026-05-08 15:43",
+    "source_url": null,
+    "city": "Новосибирск"
+  },
+  {
+    "id": 129,
+    "operator": "МТС",
+    "name": "Подробнее",
+    "price": "450 ₽/мес",
+    "internet": "Безлимит",
+    "minutes": "500 мин",
+    "sms": "200 смс",
+    "collected_at": "2026-05-08 15:43",
+    "source_url": "https://nsk.mts.ru/personal/mobilnaya-svyaz/tarifi/vse-tarifi/mts-doma-otlichno/novosibirsk",
+    "city": "Новосибирск"
+  }
+]
